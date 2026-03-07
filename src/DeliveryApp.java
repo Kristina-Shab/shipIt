@@ -7,6 +7,9 @@ public class DeliveryApp {
     private static final Scanner scanner = new Scanner(System.in);
     private static final List<Parcel> allParcels = new ArrayList<>();
     private static final List<Trackable> trackedParcels = new ArrayList<>();
+    private static final ParcelBox<FragileParcel> parcelBoxFragile = new ParcelBox<>(500);
+    private static final ParcelBox<PerishableParcel> parcelBoxPerishable = new ParcelBox<>(600);
+    private static final ParcelBox<StandardParcel> parcelBoxStandard = new ParcelBox<>(1000);
 
     public static void main(String[] args) {
         boolean running = true;
@@ -15,23 +18,13 @@ public class DeliveryApp {
             int choice = Integer.parseInt(scanner.nextLine());
 
             switch (choice) {
-                case 1:
-                    addParcel();
-                    break;
-                case 2:
-                    sendParcels();
-                    break;
-                case 3:
-                    calculateCosts();
-                    break;
-                case 4:
-                    trackParcels();
-                    break;
-                case 0:
-                    running = false;
-                    break;
-                default:
-                    System.out.println("Неверный выбор.");
+                case 1 -> addParcel();
+                case 2 -> sendParcels();
+                case 3 -> calculateCosts();
+                case 4 -> trackParcels();
+                case 5 -> showBox();
+                case 0 -> running = false;
+                default -> System.out.println("Неверный выбор.");
             }
         }
     }
@@ -42,6 +35,7 @@ public class DeliveryApp {
         System.out.println("2 — Отправить все посылки");
         System.out.println("3 — Посчитать стоимость доставки");
         System.out.println("4 — Отследить посылку");
+        System.out.println("5 — Показать содержимое коробки");
         System.out.println("0 — Завершить");
     }
 
@@ -62,22 +56,24 @@ public class DeliveryApp {
         if (type == 1) {
             StandardParcel parcel = new StandardParcel(description, weight, deliveryAddress, sendDay);
             allParcels.add(parcel);
+            parcelBoxStandard.addParcel(parcel);
         } else if (type == 2) {
             FragileParcel parcel = new FragileParcel(description, weight, deliveryAddress, sendDay);
             allParcels.add(parcel);
             trackedParcels.add(parcel);
+            parcelBoxFragile.addParcel(parcel);
         } else if (type == 3) {
             System.out.println("Сколько дней может хранится посылка?");
             int timeToLive = Integer.parseInt(scanner.nextLine());
             PerishableParcel parcel = new PerishableParcel(description, weight, deliveryAddress, sendDay, timeToLive);
             allParcels.add(parcel);
+            parcelBoxPerishable.addParcel(parcel);
         } else {
             System.out.println("Такого типа не существует.");
         }
     }
 
     private static void sendParcels() {
-        // Пройти по allParcels, вызвать packageItem() и deliver()
         for (Parcel parcel : allParcels) {
             parcel.packageItem();
             parcel.deliver();
@@ -85,7 +81,6 @@ public class DeliveryApp {
     }
 
     private static void calculateCosts() {
-        // Посчитать общую стоимость всех доставок и вывести на экран
         int result = 0;
         for (Parcel parcel : allParcels) {
             result += parcel.calculateDeliveryCost();
@@ -104,7 +99,26 @@ public class DeliveryApp {
         if (parcel instanceof Parcel) {
             Parcel currentParcel = (Parcel) parcel;
             System.out.println("Укажите текущее местоположение посылки " + currentParcel.description + ".");
+        } else {
+            System.out.println("Укажите текущее местоположение");
         }
         return scanner.nextLine();
+    }
+
+    private static void showBox() {
+        System.out.println("Выберите тип коробки:");
+        System.out.println("1 — Коробка для стандартных посылок");
+        System.out.println("2 — Коробка для хрупких посылок");
+        System.out.println("3 — Коробка для скоропортящихся посылок");
+        int box = Integer.parseInt(scanner.nextLine());
+        if (box == 1) {
+            System.out.println(parcelBoxStandard.getAllParcels());
+        } else if (box == 2) {
+            System.out.println(parcelBoxFragile.getAllParcels());
+        } else if (box == 3) {
+            System.out.println(parcelBoxPerishable.getAllParcels());
+        } else {
+            System.out.println("Неверное значение.");
+        }
     }
 }

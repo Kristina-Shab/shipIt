@@ -9,4 +9,9 @@ public class StandardParcel extends Parcel {
     public int getPrice() {
         return PRICE;
     }
+
+    @Override
+    public String toString() {
+        return "StandardParcel{} " + super.toString();
+    }
 }

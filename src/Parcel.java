@@ -25,4 +25,13 @@ public abstract class Parcel {
     public int calculateDeliveryCost() {
         return weight * getPrice();
     }
+
+    @Override
+    public String toString() {
+        return "description='" + description + '\'' +
+                ", weight=" + weight +
+                ", deliveryAddress='" + deliveryAddress + '\'' +
+                ", sendDay=" + sendDay +
+                '}';
+    }
 }
