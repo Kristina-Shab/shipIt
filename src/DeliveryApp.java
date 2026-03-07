@@ -6,6 +6,7 @@ public class DeliveryApp {
 
     private static final Scanner scanner = new Scanner(System.in);
     private static final List<Parcel> allParcels = new ArrayList<>();
+    private static final List<Trackable> trackedParcels = new ArrayList<>();
 
     public static void main(String[] args) {
         boolean running = true;
@@ -23,6 +24,9 @@ public class DeliveryApp {
                 case 3:
                     calculateCosts();
                     break;
+                case 4:
+                    trackParcels();
+                    break;
                 case 0:
                     running = false;
                     break;
@@ -37,6 +41,7 @@ public class DeliveryApp {
         System.out.println("1 — Добавить посылку");
         System.out.println("2 — Отправить все посылки");
         System.out.println("3 — Посчитать стоимость доставки");
+        System.out.println("4 — Отследить посылку");
         System.out.println("0 — Завершить");
     }
 
@@ -54,16 +59,17 @@ public class DeliveryApp {
         String deliveryAddress = scanner.nextLine();
         System.out.println("Какое сегодня число?");
         int sendDay = Integer.parseInt(scanner.nextLine());
-        if (type == 3) {
-            System.out.println("Сколько дней может хранится посылка?");
-            int timeToLive = Integer.parseInt(scanner.nextLine());
-            PerishableParcel parcel = new PerishableParcel(description, weight, deliveryAddress, sendDay, timeToLive);
+        if (type == 1) {
+            StandardParcel parcel = new StandardParcel(description, weight, deliveryAddress, sendDay);
             allParcels.add(parcel);
         } else if (type == 2) {
             FragileParcel parcel = new FragileParcel(description, weight, deliveryAddress, sendDay);
             allParcels.add(parcel);
-        } else if (type == 1) {
-            StandardParcel parcel = new StandardParcel(description, weight, deliveryAddress, sendDay);
+            trackedParcels.add(parcel);
+        } else if (type == 3) {
+            System.out.println("Сколько дней может хранится посылка?");
+            int timeToLive = Integer.parseInt(scanner.nextLine());
+            PerishableParcel parcel = new PerishableParcel(description, weight, deliveryAddress, sendDay, timeToLive);
             allParcels.add(parcel);
         } else {
             System.out.println("Такого типа не существует.");
@@ -86,5 +92,19 @@ public class DeliveryApp {
         }
         System.out.println("Общая стоимость всех доставок " + result);
     }
-}
 
+    private static void trackParcels() {
+        for (Trackable parcel : trackedParcels) {
+            String newLocation = getUpdatedLocationForParcel(parcel);
+            parcel.reportStatus(newLocation);
+        }
+    }
+
+    private static String getUpdatedLocationForParcel(Trackable parcel) {
+        if (parcel instanceof Parcel) {
+            Parcel currentParcel = (Parcel) parcel;
+            System.out.println("Укажите текущее местоположение посылки " + currentParcel.description + ".");
+        }
+        return scanner.nextLine();
+    }
+}
