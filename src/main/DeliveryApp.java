@@ -1,3 +1,5 @@
+package main;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -89,6 +91,11 @@ public class DeliveryApp {
     }
 
     private static void trackParcels() {
+        if (trackedParcels.isEmpty()) {
+            System.out.println("Нет посылок для отслеживания");
+            return;
+        }
+
         for (Trackable parcel : trackedParcels) {
             String newLocation = getUpdatedLocationForParcel(parcel);
             parcel.reportStatus(newLocation);

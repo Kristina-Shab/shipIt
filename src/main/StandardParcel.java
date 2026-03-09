@@ -1,3 +1,5 @@
+package main;
+
 public class StandardParcel extends Parcel {
     private static final int PRICE = 2;
 

@@ -1,3 +1,5 @@
+package main;
+
 public class FragileParcel extends Parcel implements Trackable {
     private static final int PRICE = 4;
 

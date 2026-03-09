@@ -1,3 +1,5 @@
+package main;
+
 public class PerishableParcel extends Parcel {
     private static final int PRICE = 3;
     private final int timeToLive;
